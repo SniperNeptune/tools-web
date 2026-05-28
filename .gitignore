@@ -33,3 +33,8 @@ coverage
 /playwright/.cache/
 # Webkit with playwright creates a salt file
 salt
+node_modules2/
+pnpm-pkg/
+pnpm-bootstrap.cmd
+start-vite.cmd
+.npmrc

@@ -1,53 +1,49 @@
-<picture>
-    <source srcset="./.github/logo-dark.png" media="(prefers-color-scheme: light)">
-    <source srcset="./.github/logo-white.png" media="(prefers-color-scheme: dark)">
-    <img src="./.github/logo-dark.png" alt="logo">
-</picture>
+# IT工具箱
 
 <p align="center">
-Useful tools for developer and people working in IT. <a href="https://it-tools.tech">Try it!</a>
+  专为开发者和IT从业者打造的实用在线工具集合。<a href="https://it-tools.tech">立即体验！</a>
 </p>
 
-## Functionalities and roadmap
+## 功能与路线图
 
-Please check the [issues](https://github.com/CorentinTh/it-tools/issues) to see if some feature listed to be implemented.
+请在 [Issues](https://github.com/SniperNeptune/tools-web/issues) 中查看计划实现的功能。
 
-You have an idea of a tool? Submit a [feature request](https://github.com/CorentinTh/it-tools/issues/new/choose)!
+有好的工具想法？欢迎提交 [功能请求](https://github.com/SniperNeptune/tools-web/issues/new/choose)！
 
-## Self host
+## 自托管
 
-Self host solutions for your homelab
+适用于家庭实验室的自托管方案
 
-**From docker hub:**
+**从 Docker Hub 拉取：**
 
 ```sh
 docker run -d --name it-tools --restart unless-stopped -p 8080:80 corentinth/it-tools:latest
 ```
 
-**From github packages:**
+**从 GitHub Packages 拉取：**
 
 ```sh
 docker run -d --name it-tools --restart unless-stopped -p 8080:80 ghcr.io/corentinth/it-tools:latest
 ```
 
-**Other solutions:**
+**其他方案：**
 
 - [Cloudron](https://www.cloudron.io/store/tech.ittools.cloudron.html)
 - [Tipi](https://www.runtipi.io/docs/apps-available)
 - [Unraid](https://unraid.net/community/apps?q=it-tools)
 
-## Contribute
+## 贡献
 
-### Recommended IDE Setup
+### 推荐 IDE 设置
 
-[VSCode](https://code.visualstudio.com/) with the following extensions:
+[VSCode](https://code.visualstudio.com/) 并安装以下扩展：
 
-- [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur)
-- [TypeScript Vue Plugin (Volar)](https://marketplace.visualstudio.com/items?itemName=Vue.vscode-typescript-vue-plugin).
+- [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar)（并禁用 Vetur）
+- [TypeScript Vue Plugin (Volar)](https://marketplace.visualstudio.com/items?itemName=Vue.vscode-typescript-vue-plugin)
 - [ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint)
 - [i18n Ally](https://marketplace.visualstudio.com/items?itemName=lokalise.i18n-ally)
 
-with the following settings:
+推荐设置：
 
 ```json
 {
@@ -60,74 +56,71 @@ with the following settings:
 }
 ```
 
-### Type Support for `.vue` Imports in TS
+### `.vue` 导入的 TypeScript 类型支持
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [TypeScript Vue Plugin (Volar)](https://marketplace.visualstudio.com/items?itemName=Vue.vscode-typescript-vue-plugin) to make the TypeScript language service aware of `.vue` types.
+TypeScript 默认无法处理 `.vue` 导入的类型信息，因此我们使用 `vue-tsc` 替代 `tsc` CLI 进行类型检查。在编辑器中，需要 [TypeScript Vue Plugin (Volar)](https://marketplace.visualstudio.com/items?itemName=Vue.vscode-typescript-vue-plugin) 来让 TypeScript 语言服务识别 `.vue` 类型。
 
-If the standalone TypeScript plugin doesn't feel fast enough to you, Volar has also implemented a [Take Over Mode](https://github.com/johnsoncodehk/volar/discussions/471#discussioncomment-1361669) that is more performant. You can enable it by the following steps:
+如果觉得独立 TypeScript 插件不够快，Volar 还实现了性能更优的 [Take Over Mode](https://github.com/johnsoncodehk/volar/discussions/471#discussioncomment-1361669)。启用步骤：
 
-1. Disable the built-in TypeScript Extension
-   1. Run `Extensions: Show Built-in Extensions` from VSCode's command palette
-   2. Find `TypeScript and JavaScript Language Features`, right click and select `Disable (Workspace)`
-2. Reload the VSCode window by running `Developer: Reload Window` from the command palette.
+1. 禁用内置 TypeScript 扩展
+   1. 在 VSCode 命令面板中运行 `Extensions: Show Built-in Extensions`
+   2. 找到 `TypeScript and JavaScript Language Features`，右键选择 `Disable (Workspace)`
+2. 在命令面板中运行 `Developer: Reload Window` 重新加载 VSCode 窗口
 
-### Project Setup
+### 项目设置
 
 ```sh
 pnpm install
 ```
 
-### Compile and Hot-Reload for Development
+### 开发模式编译与热重载
 
 ```sh
 pnpm dev
 ```
 
-### Type-Check, Compile and Minify for Production
+### 生产环境类型检查、编译与压缩
 
 ```sh
 pnpm build
 ```
 
-### Run Unit Tests with [Vitest](https://vitest.dev/)
+### 运行单元测试 [Vitest](https://vitest.dev/)
 
 ```sh
 pnpm test
 ```
 
-### Lint with [ESLint](https://eslint.org/)
+### 代码检查 [ESLint](https://eslint.org/)
 
 ```sh
 pnpm lint
 ```
 
-### Create a new tool
+### 创建新工具
 
-To create a new tool, there is a script that generate the boilerplate of the new tool, simply run:
+要创建新工具，可以使用脚手架脚本，运行：
 
 ```sh
 pnpm run script:create:tool my-tool-name
 ```
 
-It will create a directory in `src/tools` with the correct files, and a the import in `src/tools/index.ts`. You will just need to add the imported tool in the proper category and develop the tool.
+它会在 `src/tools` 中创建一个包含正确文件的目录，并在 `src/tools/index.ts` 中添加导入。你只需将导入的工具添加到合适的分类中并开发该工具。
 
-## Contributors
+## 贡献者
 
-Big thanks to all the people who have already contributed!
+感谢所有贡献者！
 
 [![contributors](https://contrib.rocks/image?repo=corentinth/it-tools&refresh=1)](https://github.com/corentinth/it-tools/graphs/contributors)
 
-## Credits
+## 致谢
 
-Coded with ❤️ by [Corentin Thomasset](https://corentin.tech?utm_source=it-tools&utm_medium=readme).
+由 [Corentin Thomasset](https://corentin.tech?utm_source=it-tools&utm_medium=readme) 用 ❤️ 开发。
 
-This project is continuously deployed using [vercel.com](https://vercel.com).
+本项目使用 [vercel.com](https://vercel.com) 持续部署。
 
-Contributor graph is generated using [contrib.rocks](https://contrib.rocks/preview?repo=corentinth/it-tools).
+贡献者图表由 [contrib.rocks](https://contrib.rocks/preview?repo=corentinth/it-tools) 生成。
 
-<a href="https://www.producthunt.com/posts/it-tools?utm_source=badge-featured&utm_medium=badge&utm_souce=badge-it&#0045;tools" target="_blank"><img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=345793&theme=light" alt="IT&#0032;Tools - Collection&#0032;of&#0032;handy&#0032;online&#0032;tools&#0032;for&#0032;devs&#0044;&#0032;with&#0032;great&#0032;UX | Product Hunt" style="width: 250px; height: 54px;" width="250" height="54" /></a>
-<a href="https://www.producthunt.com/posts/it-tools?utm_source=badge-top-post-badge&utm_medium=badge&utm_souce=badge-it&#0045;tools" target="_blank"><img src="https://api.producthunt.com/widgets/embed-image/v1/top-post-badge.svg?post_id=345793&theme=light&period=daily" alt="IT&#0032;Tools - Collection&#0032;of&#0032;handy&#0032;online&#0032;tools&#0032;for&#0032;devs&#0044;&#0032;with&#0032;great&#0032;UX | Product Hunt" style="width: 250px; height: 54px;" width="250" height="54" /></a>
+## 许可证
 
-## License
-
-This project is under the [GNU GPLv3](LICENSE).
+本项目基于 [GNU GPLv3](LICENSE) 许可证开源。
